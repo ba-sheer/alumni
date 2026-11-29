@@ -1,9 +1,8 @@
-import { count } from 'console';
 import { sql }from 'drizzle-orm';
 import { boolean, check, index, integer,jsonb,pgEnum, pgTable, serial, text,timestamp,unique} from 'drizzle-orm/pg-core';
 export const memberStatus = pgEnum('member_status',['visitor','alumni']);
 export const applicationStatus = pgEnum('application_status',['pending','approved','rejected']);
-export const auditAction = pgEnum('audit_action',['approved','rejected','reopened','removed']);
+export const auditAction = pgEnum('audit_action',['approved','rejected','reopened','removed','added']);
 const ts =(name:string)=>timestamp(name,{withTimezone:true}).notNull().defaultNow();
 
 export const members = pgTable('members',{
@@ -21,10 +20,9 @@ export const members = pgTable('members',{
     skills: text('skills').array().notNull().default(sql`'{}'::text[]`),
     listed: boolean('listed').notNull().default(true),
     showSlack: boolean('show_slack').notNull().default(true),
-    showEmail: boolean('show_email').notNull().default(true),
+    showEmail: boolean('show_email').notNull().default(false),
     createdAt: ts('created_at'),
-    updatedAt: ts('updated_at'),
-},t=>({gradYearRange: check('members_grad_year_range',sql`${t.gradYear}is null or ${t.gradYear} between 1900 and 2100`),
+},t=>({gradYearRange: check('members_grad_year_range',sql`${t.gradYear}is null or ${t.gradYear} between 1990 and 2100`),
 alumniOrder:index('members_alumni_order').on(t.name,t.id).where(sql`${t.status} = 'alumni'`),
 }));
 
@@ -70,8 +68,6 @@ export const rateLimits = pgTable('rate_limits',{
     }).notNull(),
 },t=>({byReset: index('rate_limits_reset').on(t.resetAt)}));
 
-export const webhookEvents = pgTable('webhook_events',{
-    eventId: text('event_id').primaryKey(),
-    source: text('source').notNull(),
-    receivedAt:ts('recieved_at'),
-},t=>({byTime:index('webhook_events_received').on(t.receivedAt)}));
+export const webhookEvents = pgTable('webhook_events', {
+  eventId: text('event_id').primaryKey(), source: text('source').notNull(), receivedAt: ts('received_at'),
+}, t => ({ byTime: index('webhook_events_received').on(t.receivedAt) }));
