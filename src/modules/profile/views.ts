@@ -1,4 +1,4 @@
-import { icon } from "../../ui/icon.ts";
+import { icon } from "../../ui/icons.ts";
 import { avatar, ProfileFields } from "../../ui/components.ts";
 import type { FieldKey } from "../../ui/components.ts";
 import { page } from "../../ui/layout.ts";

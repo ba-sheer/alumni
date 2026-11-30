@@ -14,6 +14,7 @@ export const members = pgTable('members',{
     bio: text('bio'),
     github: text('github'),
     socials: text('socials'),
+    avatar: text('avatar'),
     gradYear: integer('grad_year'),
     location: text('location'),
     currently:text('currently'),

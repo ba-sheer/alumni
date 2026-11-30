@@ -1,6 +1,4 @@
-export const icon =(glyph:string,size = 20):string =>`<img class="ico" src="/icons/${glyph}.svg"
-width="${size}" height="${size}" alt="" aria-hidden="true">
-`
+export const icon = (glyph: string, size = 20): string => `<img class="ico" src="/icons/${glyph}.svg" width="${size}" height="${size}" alt="" aria-hidden="true">`;
 const BY_HOST: Record<string, string> = { 'x.com': 'twitterx', 'twitter.com': 'twitterx', 'linkedin.com': 'linkedin', 'instagram.com': 'instagram',
   'youtube.com': 'youtube', 'youtu.be': 'youtube', 'bsky.app': 'bluesky', 'tiktok.com': 'tiktok', 'twitch.tv': 'twitch', 'medium.com': 'medium',
   'discord.gg': 'discord', 'discord.com': 'discord', 'facebook.com': 'facebook', 'gitlab.com': 'gitlab', 'bitbucket.org': 'bitbucket' };

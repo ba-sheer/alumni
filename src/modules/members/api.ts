@@ -1,4 +1,3 @@
-// Public contract of the members module and the only code that writes the `members` table.
 import { randomUUID } from 'node:crypto';
 import { and, asc, desc, eq, ilike, isNotNull, sql } from 'drizzle-orm';
 import type { SQL } from 'drizzle-orm';
@@ -18,7 +17,6 @@ export const upsert = async (m: { id: string; name: string; email: string | null
 };
 export const get = async (id: string) => (await db.select().from(members).where(eq(members.id, id)))[0];
 export const setStatus = async (id: string, status: Status, ex: Executor = db): Promise<void> => { await ex.update(members).set({ status }).where(eq(members.id, id)); };
-/** Slack supplies defaults: the avatar always refreshes, the description only fills in when empty (or when overwrite is set). */
 export const applySlackDefaults = async (id: string, s: { avatar: string | null; title: string | null }, o: { overwrite?: boolean } = {}): Promise<void> => {
   const bio = o.overwrite ? sql`coalesce(${s.title}, ${members.bio})` : sql`coalesce(${members.bio}, ${s.title})`;
   await db.update(members).set({ avatar: sql`coalesce(${s.avatar}, ${members.avatar})`, bio }).where(eq(members.id, id));
@@ -55,7 +53,6 @@ export const setProfile = async (id: string, input: ProfileInput): Promise<{ err
     skills: p.skills, listed: p.listed, showSlack: p.showSlack, showEmail: p.showEmail }).where(eq(members.id, id));
   return { errors: [] };
 };
-/** A reviewer adds an alumnus directly. The result is an ordinary alumni row (generated id, no Hack Club sign-in yet); nothing marks it as manual. */
 export const addAlumnus = async (input: ProfileInput & { name: string }, ex: Executor = db): Promise<{ id: string | null; errors: ('name' | 'grad_year' | 'github')[] }> => {
   const p = normalizeProfile(input), name = input.name.trim();
   const errors: ('name' | 'grad_year' | 'github')[] = [];

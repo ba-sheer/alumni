@@ -1,7 +1,6 @@
 import { assetTags } from "./assets.ts";
 import { esc } from "./html.ts";
 import { footer } from "./footer.ts";
-import { title } from "node:process";
 
 export type NavUser = {staff: boolean} | null;
 

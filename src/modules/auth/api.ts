@@ -4,8 +4,7 @@ import { config } from "../../config/env.ts";
 import { db } from "../../db/index.ts";
 import { HttpError } from "../../lib/errors.ts";
 import { members } from "../../db/schema.ts";
-import { resolve } from "node:path";
-import { rejects } from "node:assert";
+
 
 export const attachUser: RequestHandler = async (req,_res,next)=>{
     req.user = null;
@@ -32,9 +31,9 @@ export const currentUser = (req:Request): NonNullable<Request['user']>=>{
 };
 
 
-export const requireUser: RequestHandler = (req,res,next)=>(req.user?next(): res.redirect('auth/login'));
+export const requireUser: RequestHandler = (req,res,next)=>(req.user?next(): res.redirect('/auth/login'));
 export const requireStaff: RequestHandler = (req,res,next)=>{
-    if(!req.user)return res.redirect('auth/login');
+    if(!req.user)return res.redirect('/auth/login');
     return req.user.staff ? next(): void res.status(403).type('text').send('Staff only');
 };
 export const requireAdmin: RequestHandler = (req,res,next)=>{

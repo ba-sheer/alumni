@@ -12,7 +12,7 @@ const Env = z.object({
     HCA_CLIENT_ID:z.string().min(1),HCA_CLIENT_SECRET:z.string().min(1),
     FILLOUT_FORM_URL:z.string().url(),FILLOUT_WEBHOOK_SECRET:z.string().min(16),
     ADMIN_IDS: list,REVIEWER_IDS: list,
-    SMTP_URL: z.string().optional(),MAIL_FROM:z.string().default('Hack Club Alumni <no-reply@hackclub.com>'),
+    SMTP_URL: z.string().optional(),MAIL_FROM:z.string().default('Hack Club Alumni <no-reply@localhost>'),
     SLACK_BOT_TOKEN: z.string().optional(),
     LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
 });

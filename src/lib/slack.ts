@@ -1,8 +1,5 @@
 import { z } from 'zod';
 import { config } from '../config/env.ts';
-import { profile } from 'console';
-import { title } from 'process';
-import { string } from 'zod/v4';
 const Reply = z.object({ok:z.boolean(),user:z.object({profile:z.object({image_192:z.string().nullish(),title:z.string().nullish()})}).optional()});
 export async function fetchProfile(slackId: string | null): Promise<{ avatar: string | null; title: string | null } | null> {
     if(!config.slackToken||!slackId)return null;
