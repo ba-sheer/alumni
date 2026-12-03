@@ -1,14 +1,14 @@
-import { Router } from "express";
-import { z } from "zod";
-import { HttpError } from "../../lib/errors.ts";
-import { ProfileFields } from "../../ui/components.ts";
-import { fetchProfile } from "../../lib/slack.ts";
-import { notice } from "../../ui/components.ts";
-import { currentUser,requireUser } from "../auth/api.ts";
+import { Router } from 'express';
+import { z } from 'zod';
+import { HttpError } from '../../lib/errors.ts';
+import { ProfileFields } from '../../lib/schemas.ts';
+import { fetchProfile } from '../../lib/slack.ts';
+import { notice } from '../../ui/components.ts';
+import { currentUser, requireUser } from '../auth/api.ts';
 import * as members from '../members/api.ts';
-import type { ProfileInput } from "../members/api.ts";
-import { profilePage } from "./views.ts";
-import type { ProfileView } from "./views.ts";
+import type { ProfileInput } from '../members/api.ts';
+import { profilePage } from './views.ts';
+import type { ProfileView } from './views.ts';
 
 export const router = Router();
 const ProfileForm = ProfileFields.extend({ listed: z.string().optional(), show_slack: z.string().optional(), show_email: z.string().optional() });
