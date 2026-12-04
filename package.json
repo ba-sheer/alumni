@@ -4,7 +4,19 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "node --watch src/server.ts",
+    "dev:web": "vite",
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "start": "node dist/server/server.js",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p web/tsconfig.json",
+    "check": "node scripts/check-boundaries.mjs && node scripts/check-assets.mjs",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "icons": "node scripts/vendor-icons.mjs",
+    "db:generate": "drizzle-kit generate",
+    "verify": "npm run check && npm run typecheck && npm",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "repository": {
     "type": "git",
@@ -44,6 +56,7 @@
     "@types/nodemailer": "^6.4.24",
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^0.28.1",
+    "prettier": "^3.10.2",
     "typescript": "^5.9.3",
     "vite": "^6.4.6",
     "vitest": "^2.1.9"

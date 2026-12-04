@@ -67,12 +67,8 @@
           "name": "applications_member_id_members_id_fk",
           "tableFrom": "applications",
           "tableTo": "members",
-          "columnsFrom": [
-            "member_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["member_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -80,12 +76,8 @@
           "name": "applications_reviewed_by_members_id_fk",
           "tableFrom": "applications",
           "tableTo": "members",
-          "columnsFrom": [
-            "reviewed_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["reviewed_by"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -95,9 +87,7 @@
         "applications_member_id_unique": {
           "name": "applications_member_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "member_id"
-          ]
+          "columns": ["member_id"]
         }
       },
       "policies": {},
@@ -192,12 +182,8 @@
           "name": "audit_application_id_applications_id_fk",
           "tableFrom": "audit",
           "tableTo": "applications",
-          "columnsFrom": [
-            "application_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["application_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -205,12 +191,8 @@
           "name": "audit_member_id_members_id_fk",
           "tableFrom": "audit",
           "tableTo": "members",
-          "columnsFrom": [
-            "member_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["member_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         },
@@ -218,12 +200,8 @@
           "name": "audit_actor_members_id_fk",
           "tableFrom": "audit",
           "tableTo": "members",
-          "columnsFrom": [
-            "actor"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["actor"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -263,12 +241,8 @@
           "name": "contributions_application_id_applications_id_fk",
           "tableFrom": "contributions",
           "tableTo": "applications",
-          "columnsFrom": [
-            "application_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["application_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -278,10 +252,7 @@
         "contributions_app_repo": {
           "name": "contributions_app_repo",
           "nullsNotDistinct": false,
-          "columns": [
-            "application_id",
-            "repo_url"
-          ]
+          "columns": ["application_id", "repo_url"]
         }
       },
       "policies": {},
@@ -544,30 +515,17 @@
     "public.application_status": {
       "name": "application_status",
       "schema": "public",
-      "values": [
-        "pending",
-        "approved",
-        "rejected"
-      ]
+      "values": ["pending", "approved", "rejected"]
     },
     "public.audit_action": {
       "name": "audit_action",
       "schema": "public",
-      "values": [
-        "approved",
-        "rejected",
-        "reopened",
-        "removed",
-        "added"
-      ]
+      "values": ["approved", "rejected", "reopened", "removed", "added"]
     },
     "public.member_status": {
       "name": "member_status",
       "schema": "public",
-      "values": [
-        "visitor",
-        "alumni"
-      ]
+      "values": ["visitor", "alumni"]
     }
   },
   "schemas": {},
