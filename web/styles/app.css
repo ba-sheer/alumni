@@ -1,0 +1,80 @@
+@font-face{font-family:"Zarathustra";src:url(/fonts/Zarathustra.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Phantom Sans";src:url(/fonts/PhantomSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Phantom Sans";src:url(/fonts/PhantomSans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+    --hc-red:#ec3750;
+    --red-action:#c8273e;
+    --red-press:#a91f33;
+    --red-text:#ff5a70;
+    --ink:#17171d;
+    --slate:#252429;
+    --rule:#33333b;
+    --line:#7a7985;
+    --cream:#fff5e6;
+    --muted:#a9a8b3;
+    --field:var(--slate);
+    --display:"Zarathustra",Georgia,serif;--text:"Phantom Sans","Avenir Next",system-ui,sans-serif;
+    --s0:.25rem;--s1:.5rem;--s2:.75rem;--s3:1rem;--s4:1.5rem;--s5:2rem;--s6:3rem;--s7:4rem;--s8:6rem;
+    --control:3rem;--icon:1.25rem;--check:1.5rem;--logo:2.25rem;--avatar:3rem;--avatar-lg:4,5rem;--bar-h:5rem;--textarea:7rem;
+    --measure-narrow:40rem;
+    --measure-wide:72rem;
+    --measure-text:60ch;
+    --bw:2px;
+    --hair:1px;
+    --focus-offset:3px;
+    --r-field:12px;
+    --r-panel:20px;
+    --gutter:clamp(1rem,5vw,4rem);
+    --edge:max(var(--gutter),calc((100%-var(--measure-wide))/2));
+    --scrim:linear-gradient(to bottom,var(--ink) 0,rgba(23,23,29,.92) 40%,rgba(23,23,29,0) 70%);
+}
+
+*{box-sizing:border-box}
+body{margin:0;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;background:var(--ink);color:var(--cream);font:400 1.0625rem/1.6 var(--text)}
+a{color:inherit}
+:focus-visible{outline:var(--bw) solid var(--cream);outline-offset:var(--focus-offset);box-shadow:0 0 0 var(--focus-offset) var(--ink)}
+p{margin:0 0 var(--s4)}
+
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.04;margin:0}
+h1{font-size:clamp(2.5rem,6vw,4.75rem);max-width:15ch;margin-bottom:var(--s4)}
+h2{font-size:1.75rem;margin:var(--s5) 0 var(--s3)}
+.muted{color:var(--muted)}.facts{color:var(--muted);max-width:var(--measure-text);margin-bottom:var(--s5)}
+
+
+.bar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:var(--s2) var(--s4);
+    min-height:var(--bar-h);
+    padding:calc(var(--s2)+env(safe-area-inset-top,0px)) max(var(--edge),env(safe-area-inset-right,0px)) var(--s2) max(var(--edge),env(safe-area-inset-left,0px));
+    border-bottom:var(--hair) solid var(--rule);
+}
+
+.mark{
+    display:flex;
+    align-items:center;
+    min-height:2.75rem
+}
+.mark img{
+    height:var(--logo);
+    width:auto;
+}
+
+nav{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:var(--s1)
+}
+nav a{
+    display:inline-flex;
+    align-items:center;
+    min-height:2.75rem;
+    padding:0 var(--s2);
+    border-radius:999px;
+    color:var(--muted);
+    text-decoration:none;
+}
