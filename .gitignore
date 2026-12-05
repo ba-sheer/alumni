@@ -8,3 +8,5 @@ _old
 public/icons
 test-results
 playwright-report
+
+! /public/*
