@@ -1,0 +1,47 @@
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+services:
+  caddy:
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    volumes: ["./deploy/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy_data:/data"]
+    environment: { DOMAIN: "${DOMAIN:?set DOMAIN in .env}" }
+    depends_on: { web: { condition: service_healthy } }
+    restart: unless-stopped
+    logging: *logging
+  web:
+    build: .
+    env_file: .env
+    # One source of truth for the database password; DATABASE_URL is not kept in .env.
+    environment: { NODE_ENV: production, DATABASE_URL: "postgres://alumni:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/alumni" }
+    depends_on: { db: { condition: service_healthy } }
+    healthcheck: { test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/readyz"], interval: 15s, timeout: 5s, retries: 3, start_period: 30s }
+    restart: unless-stopped
+    logging: *logging
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: alumni, POSTGRES_DB: alumni, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U alumni"], interval: 5s }
+    restart: unless-stopped
+    logging: *logging
+  backup:
+    profiles: ["backup"]   # off by default: enable with COMPOSE_PROFILES=backup (or --profile backup) once the BACKUP_S3_* values are set
+    image: postgres:16-alpine
+    entrypoint: ["sh", "-c", "apk add --no-cache curl >/dev/null && exec sh /backup.sh"]
+    environment:
+      PGPASSWORD: "${POSTGRES_PASSWORD}"
+      BACKUP_S3_URL: "${BACKUP_S3_URL:-}"
+      BACKUP_S3_KEY: "${BACKUP_S3_KEY:-}"
+      BACKUP_S3_SECRET: "${BACKUP_S3_SECRET:-}"
+      BACKUP_S3_REGION: "${BACKUP_S3_REGION:-auto}"
+    volumes: ["./backups:/b", "./scripts/backup.sh:/backup.sh:ro"]
+    depends_on: { db: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /b/last_ok && [ $$(( $$(date +%s) - $$(cat /b/last_ok) )) -lt 93600 ]"]
+      interval: 10m
+      start_period: 15m
+    restart: unless-stopped
+    logging: *logging
+volumes: { caddy_data: {}, pg: {} }
