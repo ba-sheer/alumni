@@ -1,22 +1,13 @@
+
 {
   "name": "hc-alumni",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {
-    "dev": "node --watch src/server.ts",
-    "dev:web": "vite",
-    "build": "vite build && tsc -p tsconfig.build.json",
-    "start": "node dist/server/server.js",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p web/tsconfig.json",
-    "check": "node scripts/check-boundaries.mjs && node scripts/check-assets.mjs",
-    "test": "vitest run",
-    "e2e": "playwright test",
-    "icons": "node scripts/vendor-icons.mjs",
-    "db:generate": "drizzle-kit generate",
-    "verify": "npm run check && npm run typecheck && npm",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
   },
   "repository": {
     "type": "git",
@@ -29,36 +20,44 @@
     "url": "https://github.com/ba-sheer/alumni/issues"
   },
   "homepage": "https://github.com/ba-sheer/alumni#readme",
-  "private": "true",
-  "type": "module",
-  "engines": {
-    "node": ">=24"
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "node --env-file-if-exists=.env --watch src/server.ts",
+    "dev:web": "vite",
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/server/server.js",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p web/tsconfig.json",
+    "check": "node scripts/check-boundaries.mjs && node scripts/check-assets.mjs",
+    "test": "vitest run",
+    "test:unit": "vitest run test/unit.test.ts",
+    "e2e": "playwright test",
+    "icons": "node scripts/vendor-icons.mjs",
+    "db:generate": "drizzle-kit generate",
+    "verify": "npm run check && npm run typecheck && npm test"
   },
   "dependencies": {
     "connect-pg-simple": "^10.0.0",
-    "dotenv": "^18.0.10",
     "drizzle-orm": "^0.36.4",
-    "express": "^5.3.0",
-    "express-rate-limit": "^7.5.1",
-    "express-session": "^1.19.0",
-    "helmet": "^8.3.0",
-    "nodemailer": "^6.10.1",
-    "pg": "^8.23.1",
-    "pino": "^9.14.0",
-    "zod": "^3.25.76"
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "nodemailer": "^6.9.16",
+    "pg": "^8.13.1",
+    "pino": "^9.5.0",
+    "zod": "^3.23.8"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.49.0",
     "@types/connect-pg-simple": "^7.0.3",
-    "@types/express": "^5.0.6",
-    "@types/express-session": "^1.19.0",
-    "@types/node": "^24.19.2",
-    "@types/nodemailer": "^6.4.24",
-    "@types/pg": "^8.23.1",
+    "@types/express": "^5.0.0",
+    "@types/express-session": "^1.18.0",
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "^6.4.17",
+    "@types/pg": "^8.11.10",
     "drizzle-kit": "^0.28.1",
-    "prettier": "^3.10.2",
-    "typescript": "^5.9.3",
-    "vite": "^6.4.6",
-    "vitest": "^2.1.9"
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
   }
 }
