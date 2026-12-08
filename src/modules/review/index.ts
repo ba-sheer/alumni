@@ -32,7 +32,6 @@ const MAIL = {
   approved: (n: string) => ({ subject: 'You are on the Hack Club alumni list', text: `Your application was approved.${note(n)}\n\nEdit your listing: ${config.baseUrl}/profile` }),
   rejected: (n: string) => ({ subject: 'Update on your Hack Club alumni application', text: `Your application was not approved this time.${note(n)}\n\nYou can update your answers and resubmit: ${config.baseUrl}/apply` }),
 };
-/** Decides a pending application. Non-pending ones must be reopened first (also enforced by a database trigger). */
 async function decide(id: number, actor: string, verdict: 'approved' | 'rejected', score: number | null, text: string): Promise<void> {
   const memberId = await db.transaction(async tx => {
     const [a] = await tx.update(applications).set({ status: verdict, score: sql`coalesce(${score}, ${applications.score})`, note: text || null, reviewedBy: actor })
@@ -128,7 +127,6 @@ router.post('/:id/reopen', requireStaff, async (req, res) => {
     const [a] = await tx.update(applications).set({ status: 'pending' }).where(and(eq(applications.id, id), sql`${applications.status} in ('approved', 'rejected')`)).returning({ memberId: applications.memberId });
     if (!a) return;
     await tx.insert(audit).values({ applicationId: id, memberId: a.memberId, actor: user.id, action: 'reopened' });
-    await roster.setStatus(a.memberId, 'visitor', tx);
   });
   res.redirect(`/admin/${id}`);
 });

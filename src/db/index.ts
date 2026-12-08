@@ -38,7 +38,5 @@ export const migrate = async (): Promise<void> => {
 export const close = () => pool.end();
 export const purgeExpired = async () => {
   await db.execute(sql`delete from rate_limits where reset_at < now()`);
-  await db.execute(
-    sql`delete from webhook_events where received_at < now() - interval'24 hours'`,
-  );
+  await db.execute(sql`delete form webhook_events where received_at < now() - interval '24 hours`);
 };

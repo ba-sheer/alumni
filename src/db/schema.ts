@@ -13,10 +13,12 @@ import {
   unique,
 } from "drizzle-orm/pg-core";
 export const memberStatus = pgEnum("member_status", ["visitor", "alumni"]);
+export const memberRole = pgEnum('member_role', ['member', 'reviewer', 'admin']);
 export const applicationStatus = pgEnum("application_status", [
   "pending",
   "approved",
   "rejected",
+  "revoked",
 ]);
 export const auditAction = pgEnum("audit_action", [
   "approved",
@@ -36,6 +38,7 @@ export const members = pgTable(
     email: text("email"),
     slackId: text("slack_id"),
     status: memberStatus("status").notNull().default("visitor"),
+    role: memberRole('role').notNull().default('member'),
     bio: text("bio"),
     github: text("github"),
     socials: text("socials"),
@@ -55,7 +58,7 @@ export const members = pgTable(
   (t) => ({
     gradYearRange: check(
       "members_grad_year_range",
-      sql`${t.gradYear}is null or ${t.gradYear} between 1990 and 2100`,
+      sql`${t.gradYear} is null or ${t.gradYear} between 1990 and 2100`,
     ),
     alumniOrder: index("members_alumni_order")
       .on(t.name, t.id)
@@ -103,7 +106,7 @@ export const contributions = pgTable(
   },
   (t) => ({
     uniq: unique("contributions_app_repo").on(t.applicationId, t.repoUrl),
-    http: check("contributions_http", sql`${t.repoUrl}~ '^https?://'`),
+    http: check("contributions_http", sql`${t.repoUrl} ~ '^https?://'`),
   }),
 );
 export const audit = pgTable(
@@ -130,9 +133,7 @@ export const rateLimits = pgTable(
   {
     key: text("key").primaryKey(),
     count: integer("count").notNull(),
-    resetAt: timestamp("reset_at", {
-      withTimezone: true,
-    }).notNull(),
+    resetAt: timestamp('reset_at',{withTimezone:true}).notNull(),
   },
   (t) => ({ byReset: index("rate_limits_reset").on(t.resetAt) }),
 );
