@@ -27,6 +27,7 @@ export const migrate = async (): Promise<void> => {
   try {
     await lock.query("select pg_advisory_lock(727274)");
     await runMigrations(db, { migrationsFolder: "drizzle" });
+    await db.execute(sql`update applications a set status ='revoked' from members m where m.id = a.member_id and a.status = 'approved' and m.status <> 'alumni'`);
   } finally {
     await lock
       .query("select pg_advisory_unlock(727274)")
@@ -38,5 +39,5 @@ export const migrate = async (): Promise<void> => {
 export const close = () => pool.end();
 export const purgeExpired = async () => {
   await db.execute(sql`delete from rate_limits where reset_at < now()`);
-  await db.execute(sql`delete form webhook_events where received_at < now() - interval '24 hours`);
+  await db.execute(sql`delete from webhook_events where received_at < now() -interval '24 hours'`);
 };

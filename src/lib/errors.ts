@@ -8,7 +8,7 @@ export class HttpError extends Error {
 }
 const pgCode = (e: unknown): string | undefined => {
   for (let i = 0; i < 4 && typeof e === "object" && e !== null; i++) {
-    const { code, cause } = e as { code?: string; cause?: unknown };
+    const { code, cause }= e as { code?:string; cause?:unknown};
     if (typeof code === "string" && /^[0-9A-Z]{5}$/.test(code)) return code;
     e = cause;
   }
@@ -23,13 +23,13 @@ export const classify = (
   if (e instanceof Error && e.name === "ZodError")
     return { status: 400, message: "Bad request.", expected: true };
   const code = pgCode(e);
-  if (code == "23514")
+  if (code === "23514")
     return {
       status: 409,
       message: "That change is not allowed at current state.",
       expected: true,
     };
-  if (code == "23505")
+  if (code === "23505")
     return { status: 409, message: "That already exists.", expected: true };
   return {
     status: 500,

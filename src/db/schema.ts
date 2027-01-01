@@ -26,6 +26,7 @@ export const auditAction = pgEnum("audit_action", [
   "reopened",
   "removed",
   "added",
+  "role_changed",
 ]);
 const ts = (name: string) =>
   timestamp(name, { withTimezone: true }).notNull().defaultNow();

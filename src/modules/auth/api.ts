@@ -4,12 +4,16 @@ import { config } from '../../config/env.ts';
 import { db } from '../../db/index.ts';
 import { HttpError } from '../../lib/errors.ts';
 import { members } from '../../db/schema.ts';
+import { roleOf } from '../members/api.ts'
 export const attachUser: RequestHandler = async (req, _res, next) => {
   req.user = null;
   const uid = req.session.uid;
   if (!uid) return next();
-  const [m] = await db.select({ id: members.id, name: members.name }).from(members).where(eq(members.id, uid));
-  if (m) { const admin = config.adminIds.includes(m.id); req.user = { id: m.id, name: m.name, admin, staff: admin || config.reviewerIds.includes(m.id) }; }
+  const [m] = await db.select({ id: members.id, name: members.name,role:members.role}).from(members).where(eq(members.id,uid));
+  if(m){
+    const role = roleOf(m.id,m.role,config);
+    req.user ={id: m.id, name: m.name, admin: role === 'admin',staff:role!== 'member'};
+  }
   next();
 };
 export const currentUser = (req: Request): NonNullable<Request['user']> => {

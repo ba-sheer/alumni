@@ -3,7 +3,7 @@ export const originAllowed = (
   referer: string | undefined,
   allowed: readonly string[],
 ): boolean => {
-  if (!origin && referer) return false;
+  if (!origin && !referer) return false;
   if (origin && !allowed.includes(origin)) return false;
   if (referer) {
     let o: string;
